@@ -7,7 +7,8 @@ Live Stream Fleet Gateway (lsfgateway) is a command-based software designed to t
 Before you begin, ensure that your system meets the following minimum requirements:
 
 * **Operating System:** Linux (Ubuntu recommended) or macOS
-* **Memory:** Depends on the number of WebRTC channels and sockets. For a typical config lsfgateway does not consume more than 50MB RAM. 
+* **Memory:** For a typical config lsfgateway does not consume more than 20MB - 50MB RAM.
+* **CPU:** Binaries are available for Linux X86 and ARM or Mac OS silicon
 * **Network:** One IP/Ethernet network interface as a minimum. At least two network interfaces for segregation of trusted/untrusted networks if required.
 * **Dependencies:** standard SSL libraries already installed by Linux or Mac OS. 
 
@@ -15,30 +16,19 @@ Before you begin, ensure that your system meets the following minimum requiremen
 
 To install lsfgateway, follow the steps below:
 
-Clone the lsfgateway repository or download the binary from the official release page:
-bash
-Copy code
-git clone https://github.com/user/lsfgateway.git
-cd lsfgateway
-Install dependencies (for Ubuntu):
-bash
-Copy code
-sudo apt-get update
-sudo apt-get install -y ffmpeg openssl libwebrtc-dev yq
-Build the binary from source (if applicable):
-bash
-Copy code
-cargo build --release
-Alternatively, download the pre-built binary and place it in your PATH.
-Configuration
+Download the binary from the official release page:
+OFFICIAL RELEASE PAGE
 
-The lsfgateway software uses a configuration file in YAML format to define socket parameters, data channels, and other network settings. This configuration file must be specified when starting the software.
+## Configuration
+
+The lsfgateway software uses a configuration file in YAML format to define socket parameters, data channels, and other settings. This configuration file must be specified when starting the software.
 
 Example command to start lsfgateway:
 
-bash
-Copy code
+```bash
 ./lsfgateway -y configfile.yml
+```
+
 Sample YAML Configuration
 A typical configfile.yml will contain information about:
 
